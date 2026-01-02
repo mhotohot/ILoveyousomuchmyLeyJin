@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Letter for You</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+      body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .animate-fade-in {
+        animation: fadeIn 1.5s ease-out forwards;
+      }
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.4; transform: scale(0.8); }
+        50% { opacity: 1; transform: scale(1.1); }
+      }
+      .animate-twinkle {
+        animation: twinkle 4s infinite;
+      }
+      @keyframes fadeInPhoto {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      .animate-fade-in-photo {
+        animation: fadeInPhoto 0.7s ease-in-out forwards;
+      }
+      .font-playfair {
+        font-family: 'Playfair Display', serif;
+      }
+      .font-great-vibes {
+        font-family: 'Great Vibes', cursive;
+      }
+      @keyframes float-up {
+        from { opacity: 1; transform: translateY(0) scale(1); }
+        to { opacity: 0; transform: translateY(-100px) scale(0.5); }
+      }
+      @keyframes fall-down {
+        from { opacity: 1; transform: translateY(-20px) scale(1); }
+        to { opacity: 0; transform: translateY(120px) scale(0.7); }
+      }
+      @keyframes burst-out {
+        from {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(0.5);
+        }
+        to {
+            opacity: 0;
+            transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1);
+        }
+      }
+      @keyframes firework-explode {
+        0% {
+          transform: rotate(var(--angle)) translateX(0) scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: rotate(var(--angle)) translateX(var(--distance)) scale(0);
+          opacity: 0;
+        }
+      }
+      @keyframes sparkle-effect {
+        0% {
+          transform: scale(0.5) translate(-50%, -50%);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1.5) translate(-50%, -50%);
+          opacity: 0;
+        }
+      }
+      @keyframes shimmer {
+        from { background-position: 200% 0; }
+        to { background-position: -200% 0; }
+      }
+      .animate-shimmer::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 0.5rem; /* Match parent's border-radius */
+        background-image: linear-gradient(
+          110deg,
+          transparent 30%,
+          rgba(255, 255, 255, 0.3),
+          transparent 70%
+        );
+        background-size: 200% 100%;
+        animation: shimmer 15s linear infinite;
+        pointer-events: none;
+        z-index: 1;
+      }
+      
+      /* Custom Scrollbar Styling */
+      #main-container::-webkit-scrollbar {
+        width: 12px;
+      }
+      #main-container::-webkit-scrollbar-track {
+        background: #fce7f3; /* Light pink from the shadow */
+        border-radius: 10px;
+      }
+      #main-container::-webkit-scrollbar-thumb {
+        background-color: #db2777; /* Hot pink from the shadow */
+        border-radius: 10px;
+        border: 3px solid #fce7f3; /* Creates padding around thumb */
+      }
+      /* For Firefox */
+      #main-container {
+        scrollbar-width: auto;
+        scrollbar-color: #db2777 #fce7f3;
+      }
+      
+      /* Floating Hearts Animation */
+      @keyframes float-heart {
+        0% {
+          bottom: -10%;
+          opacity: 0.8;
+          transform: translateX(0) scale(0.6);
+        }
+        50% {
+          transform: translateX(var(--sway-amount)) scale(1);
+        }
+        100% {
+          bottom: 110%;
+          opacity: 0;
+          transform: translateX(calc(var(--sway-amount) * -1)) scale(1.2);
+        }
+      }
+      #floating-hearts-container > div {
+          bottom: -10%; /* Initial position for animation */
+      }
+    </style>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    
+    <main id="main-container" class="relative z-10 min-h-screen w-full overflow-y-auto overflow-x-hidden flex items-center justify-center font-playfair pt-12 pb-12 pl-4 pr-4 sm:pt-20 sm:pb-20 sm:pl-8 sm:pr-8">
+      
+      <!-- Background Layers -->
+      <div class="absolute inset-0">
+        <div class="absolute inset-0 w-full h-full -z-10 overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-[65%] bg-gradient-to-b from-[#0a0a23] via-[#19194d] to-[#3b2f4a]"></div>
+            <div class="absolute top-[65%] left-1/2 -translate-y-1/2 -translate-x-1/2 w-[150%] max-w-none h-[30rem]" style="background: radial-gradient(ellipse at 50% 100%, rgba(255, 199, 95, 0.4) 0%, rgba(255, 115, 126, 0.2) 40%, transparent 70%)"></div>
+            <div class="absolute bottom-0 left-0 w-full h-[35%] bg-gradient-to-t from-[#2a4a7a] to-[#3b2f4a]"></div>
+            <div class="absolute bottom-0 left-0 w-full h-[10%] bg-gradient-to-t from-[#d2b48c] to-transparent"></div>
+        </div>
+      </div>
+      <div class="absolute inset-0 pointer-events-none" id="fireworks-background"></div>
+      
+      <!-- Love Letter -->
+      <div class="relative z-10 w-full flex items-center justify-center">
+        <div id="love-letter" class="relative max-w-2xl w-full bg-[#fffef0] text-gray-800 rounded-lg p-6 sm:p-10 animate-fade-in my-8 shrink-0 animate-shimmer" style="box-shadow: 0 0 0 10px #fce7f3, 0 0 0 12px #db2777, 10px 10px 30px rgba(219, 39, 119, 0.25)">
+            <!-- Continuous Floral Borders -->
+            <div class="absolute inset-0 pointer-events-none z-10 overflow-visible">
+                <div class="absolute top-0 left-0 right-0 h-8 sm:h-12 bg-repeat-x -translate-y-1/2" style="background-image: url('top-border.jpeg'); background-size: auto 100%;"></div>
+                <div class="absolute bottom-0 left-0 right-0 h-8 sm:h-12 bg-repeat-x translate-y-1/2" style="background-image: url('top-border.jpeg'); background-size: auto 100%;"></div>
+                <div class="absolute top-0 bottom-0 left-0 w-10 sm:w-16 bg-repeat-y -translate-x-1/2" style="background-image: url('side-border.jpeg'); background-size: 100% auto;"></div>
+                <div class="absolute top-0 bottom-0 right-0 w-10 sm:w-16 bg-repeat-y translate-x-1/2" style="background-image: url('side-border.jpeg'); background-size: 100% auto;"></div>
+            </div>
+
+            <!-- Corner Cupids -->
+            <img src="cupid.png" alt="Cupid illustration" class="absolute top-0 left-0 -translate-x-1/2 -translate-y-1/2 w-24 sm:w-32 h-auto pointer-events-none opacity-95 z-30" />
+            <img src="cupid.png" alt="Cupid illustration" class="absolute top-0 right-0 translate-x-1/2 -translate-y-1/2 w-24 sm:w-32 h-auto pointer-events-none opacity-95 z-30 transform -scale-x-100" />
+            <img src="cupid.png" alt="Cupid illustration" class="absolute bottom-0 left-0 -translate-x-1/2 translate-y-1/2 w-24 sm:w-32 h-auto pointer-events-none opacity-95 z-30" />
+            <img src="cupid.png" alt="Cupid illustration" class="absolute bottom-0 right-0 translate-x-1/2 translate-y-1/2 w-24 sm:w-32 h-auto pointer-events-none opacity-95 z-30 transform -scale-x-100" />
+            
+            <!-- New Three-Part Photo Overlay -->
+            <div class="absolute inset-0 w-full h-full flex flex-col rounded-lg pointer-events-none z-0 overflow-hidden">
+                <!-- Upper Photo -->
+                <div class="flex-1 bg-cover bg-center opacity-25" style="background-image: url('upper-photo.png');"></div>
+                <!-- Middle Section with Watermarks -->
+                <div class="relative flex-1">
+                    <img src="cupid.png" alt="Cupid watermark" class="absolute top-1/2 left-1/2 -translate-x-[110%] -translate-y-1/2 w-72 h-auto pointer-events-none opacity-10" />
+                    <img src="cupid.png" alt="Cupid watermark" class="absolute top-1/2 left-1/2 translate-x-[10%] -translate-y-1/2 w-72 h-auto pointer-events-none opacity-10 transform -scale-x-100" />
+                </div>
+                <!-- Bottom Photo -->
+                <div class="flex-1 bg-cover bg-center opacity-25" style="background-image: url('bottom-photo.png');"></div>
+            </div>
+
+            <!-- Floating Hearts Container -->
+            <div id="floating-hearts-container" class="absolute inset-0 pointer-events-none overflow-hidden rounded-lg z-5"></div>
+
+            <div class="relative z-20">
+                <div class="flex justify-center items-center mb-6 text-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 sm:h-10 sm:w-10 text-pink-400 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M12 12l-2 4.5 4.5-2-2-4.5 4.5 2z"/>
+                    </svg>
+                    <h1 class="font-great-vibes text-5xl sm:text-6xl text-rose-700 mx-4">My Dearest, My Ley Jin</h1>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 sm:h-10 sm:w-10 text-pink-400 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M12 12l-2 4.5 4.5-2-2-4.5 4.5 2z"/>
+                    </svg>
+                </div>
+                
+                <div class="space-y-5 text-base sm:text-lg leading-relaxed text-rose-900">
+                    <p>
+                        First of all, I want to wish you a belated Merry Christmas and a Happy New Year, <span class="font-semibold text-rose-600">Mahal ko</span>. As we approach our 5th Monthsary this January 7, I’ve been reflecting on everything we’ve shared. Thank you for everything, especially for being my daily dose of happiness. You are truly the best part of my day, <span class="font-semibold text-rose-600">Wifey</span>.
+                    </p>
+                    <p>
+                        I want to be honest about the past few days. I know I’ve been too sensitive and difficult to understand—truthfully, I’ve even struggled to understand myself at times. I am so sorry, <span class="font-semibold text-rose-600">Mahal ko</span>, for the moments I let my doubts and jealousies cloud our happiness. Being far apart is hard, and I’ll admit that my weaknesses sometimes get the better of me.
+                    </p>
+
+                    <div class="flex justify-center my-8">
+                        <div id="photo-frame-1" class="photo-frame max-w-[15rem] sm:max-w-[18rem] -rotate-2 aspect-[3/4]"></div>
+                    </div>
+
+                    <p>
+                        But please know that I am so grateful to be your partner. I will be patient, Ley Jin, and I will keep choosing you. Every single day, I fall in love with you all over again. I love you so much.
+                    </p>
+                    <p>
+                        I am committed to expressing myself better and growing into the partner and provider you deserve. Always remember that I am here to support all your dreams; <span class="italic">kahit ano pa ang mangyari, nandito lang ako always para sa iyo.</span>
+                    </p>
+
+                    <div class="flex justify-center my-8">
+                         <div id="photo-frame-2" class="photo-frame max-w-[15rem] sm:max-w-[18rem] rotate-2 aspect-[3/4]"></div>
+                    </div>
+
+                    <p>
+                        I also want to ask this of you—please be more truthful with me and learn to rely on me. Please don’t hesitate to trust me, <span class="font-semibold text-rose-600">Wifey</span>.
+                    </p>
+                    <p>
+                        You mean so much to me, and taking you as my responsibility is a deeply meaningful part of my life. It isn’t a burden; it’s a role I embrace because I love you so much.
+                    </p>
+                    <p>
+                        I have so many plans for us, and I am dedicated to growing for myself and for us. Please keep fighting for me and with me. My world is so much brighter with you in it, and I love you so much for that.
+                    </p>
+                     <p>
+                        I love you more than words can say, Ley Jin, and I will do my best to make sure you always feel as special as you truly are.
+                    </p>
+                    <p class="pt-4 text-lg sm:text-xl text-right">
+                        Happy 5th Monthsary, my love, my <span class="font-semibold text-rose-600">Wifey</span>.
+                    </p>
+                </div>
+                <div class="mt-8 border-t border-rose-200 pt-4 text-center">
+                    <p class="font-great-vibes text-4xl text-rose-900">With all my love,</p>
+                    <p class="font-great-vibes text-4xl text-rose-900">Your Hubby</p>
+                </div>
+            </div>
+        </div>
+      </div>
+    </main>
+
+    <audio id="background-music" loop>
+        <source src="background-music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <button id="music-toggle" aria-label="Unmute Music" class="fixed bottom-4 left-4 sm:left-auto sm:right-4 z-50 p-3 bg-white/20 backdrop-blur-md rounded-full text-white hover:bg-white/40 transition-colors focus:outline-none focus:ring-2 focus:ring-pink-400 shadow-lg">
+        <svg id="icon-sound-off" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+        </svg>
+        <svg id="icon-sound-on" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+        </svg>
+    </button>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- DATA ---
+            const photoSet1 = ['photo1_1.png', 'photo1_2.png', 'photo1_3.png', 'photo1_4.png'];
+            const photoSet2 = ['photo2_1.png', 'photo2_2.png', 'photo2_3.png', 'photo2_4.png'];
+
+            // --- BACKGROUND GENERATORS ---
+            function generateFireworks() {
+                const container = document.getElementById('fireworks-background');
+                if (!container) return;
+                const count = 10;
+                const colors = ['#FFD700', '#FF4500', '#DA70D6', '#00FFFF', '#32CD32', '#FF1493'];
+                for (let i = 0; i < count; i++) {
+                    const fw = document.createElement('div');
+                    fw.className = 'absolute';
+                    fw.style.left = `${Math.random() * 90 + 5}%`;
+                    fw.style.bottom = `${Math.random() * 25}%`;
+                    fw.style.width = '3px';
+                    fw.style.height = '3px';
+                    
+                    const particleCount = 20;
+                    for (let j = 0; j < particleCount; j++) {
+                        const particle = document.createElement('div');
+                        const angle = (j / particleCount) * 360;
+                        const distance = 60 + Math.random() * 70;
+                        particle.className = 'absolute w-full h-full';
+                        particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                        particle.style.borderRadius = '50%';
+                        particle.style.animationName = 'firework-explode';
+                        particle.style.animationDuration = `${1 + Math.random()}s`;
+                        particle.style.animationDelay = `${Math.random() * 12}s`;
+                        particle.style.animationTimingFunction = 'ease-out';
+                        particle.style.animationIterationCount = 'infinite';
+                        particle.style.setProperty('--angle', `${angle}deg`);
+                        particle.style.setProperty('--distance', `${distance}px`);
+                        fw.appendChild(particle);
+                    }
+                    container.appendChild(fw);
+                }
+            }
+
+            function generateFloatingHearts() {
+                const container = document.getElementById('floating-hearts-container');
+                if (!container) return;
+                const heartCount = 25;
+                const colors = ['#db2777', '#f472b6', '#fda4af', '#fecdd3'];
+                const heartSVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+
+                for (let i = 0; i < heartCount; i++) {
+                    const heartEl = document.createElement('div');
+                    heartEl.className = 'absolute';
+                    heartEl.innerHTML = heartSVG;
+                    
+                    const size = Math.random() * 20 + 10; // 10px to 30px
+                    const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                    const sway = Math.random() * 20 + 10; // 10px to 30px sway
+                    
+                    heartEl.style.width = `${size}px`;
+                    heartEl.style.height = `${size}px`;
+                    heartEl.style.left = `${Math.random() * 95}%`;
+                    heartEl.style.color = randomColor;
+                    
+                    heartEl.style.animationName = 'float-heart';
+                    heartEl.style.animationDuration = `${Math.random() * 5 + 6}s`; // 6s to 11s
+                    heartEl.style.animationDelay = `${Math.random() * 10}s`;
+                    heartEl.style.animationTimingFunction = 'ease-in-out';
+                    heartEl.style.animationIterationCount = 'infinite';
+                    heartEl.style.setProperty('--sway-amount', `${(Math.random() > 0.5 ? 1 : -1) * sway}px`);
+                    
+                    container.appendChild(heartEl);
+                }
+            }
+            
+            // --- PHOTO FRAME LOGIC ---
+            function initializePhotoFrame(containerId, images, captionText) {
+                const container = document.getElementById(containerId);
+                if (!container || images.length === 0) return;
+
+                container.className += ' relative bg-white p-3 pb-8 rounded-md shadow-lg transform hover:scale-105 transition-transform duration-300 cursor-pointer';
+                container.setAttribute('role', 'button');
+                container.setAttribute('tabindex', '0');
+
+                let currentIndex = 0;
+                let isPaused = false;
+                let intervalId = null;
+
+                const img = document.createElement('img');
+                img.alt = 'A cherished memory';
+                img.className = 'block w-full h-full object-cover bg-gray-200 rounded-sm';
+                
+                const caption = document.createElement('p');
+                caption.className = 'absolute bottom-2 left-0 right-0 text-center font-great-vibes text-rose-800 text-xl';
+                caption.textContent = captionText;
+
+                container.appendChild(img);
+                container.appendChild(caption);
+
+                function showImage(index) {
+                    img.src = images[index];
+                    img.style.animation = 'none';
+                    requestAnimationFrame(() => {
+                        img.style.animation = 'fadeInPhoto 0.7s ease-in-out forwards';
+                    });
+                }
+
+                function nextImage() {
+                    currentIndex = (currentIndex + 1) % images.length;
+                    showImage(currentIndex);
+                }
+
+                function triggerSparkleEffect() {
+                    const effectContainer = document.createElement('div');
+                    effectContainer.className = "absolute inset-0 z-10 pointer-events-none overflow-hidden";
+                    const particleCount = 20;
+                    for (let i = 0; i < particleCount; i++) {
+                        const particle = document.createElement('span');
+                        const angle = Math.random() * 2 * Math.PI;
+                        const radius = Math.random() * 80 + 20;
+                        particle.textContent = '✨';
+                        particle.style.position = 'absolute';
+                        particle.style.fontSize = `${10 + Math.random() * 15}px`;
+                        particle.style.opacity = '0';
+                        particle.style.animation = `burst-out 1.2s ease-out forwards`;
+                        particle.style.animationDelay = `${Math.random() * 0.5}s`;
+                        particle.style.top = '50%';
+                        particle.style.left = '50%';
+                        particle.style.setProperty('--tx', `${Math.cos(angle) * radius}px`);
+                        particle.style.setProperty('--ty', `${Math.sin(angle) * radius}px`);
+                        effectContainer.appendChild(particle);
+                    }
+                    container.appendChild(effectContainer);
+                    setTimeout(() => effectContainer.remove(), 1500);
+                }
+                
+                function startAutoplay() {
+                    if (isPaused || intervalId) return;
+                    intervalId = setInterval(nextImage, 5000);
+                }
+
+                function stopAutoplay() {
+                    clearInterval(intervalId);
+                    intervalId = null;
+                }
+
+                container.addEventListener('click', () => {
+                    nextImage();
+                    triggerSparkleEffect();
+                    stopAutoplay();
+                    startAutoplay();
+                });
+                
+                container.addEventListener('mouseenter', () => {
+                    isPaused = true;
+                    stopAutoplay();
+                });
+
+                container.addEventListener('mouseleave', () => {
+                    isPaused = false;
+                    startAutoplay();
+                });
+
+                container.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') {
+                        container.click();
+                    }
+                });
+                
+                showImage(0);
+                startAutoplay();
+            }
+
+            // --- MUSIC TOGGLE ---
+            const music = document.getElementById('background-music');
+            const toggleBtn = document.getElementById('music-toggle');
+            const soundOnIcon = document.getElementById('icon-sound-on');
+            const soundOffIcon = document.getElementById('icon-sound-off');
+
+            if (music && toggleBtn && soundOnIcon && soundOffIcon) {
+                // Attempt to autoplay music as soon as the page is ready.
+                // Modern browsers may block this until the user interacts with the page.
+                const playPromise = music.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(error => {
+                        console.log("Autoplay was prevented by the browser.");
+                        // The user can still click the music toggle button to start the audio.
+                    });
+                }
+
+                toggleBtn.addEventListener('click', () => {
+                    if (music.paused) {
+                        music.play().catch(error => {
+                            console.error("Audio playback failed:", error);
+                        });
+                    } else {
+                        music.pause();
+                    }
+                });
+
+                music.addEventListener('play', () => {
+                    soundOffIcon.classList.add('hidden');
+                    soundOnIcon.classList.remove('hidden');
+                    toggleBtn.setAttribute('aria-label', 'Mute Music');
+                });
+
+                music.addEventListener('pause', () => {
+                    soundOnIcon.classList.add('hidden');
+                    soundOffIcon.classList.remove('hidden');
+                    toggleBtn.setAttribute('aria-label', 'Unmute Music');
+                });
+            }
+
+            // --- INITIALIZE EVERYTHING ---
+            generateFireworks();
+            generateFloatingHearts();
+            initializePhotoFrame('photo-frame-1', photoSet1, 'My beautiful wife');
+            initializePhotoFrame('photo-frame-2', photoSet2, 'Our Love Story');
+        });
+    </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
